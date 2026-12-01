@@ -128,7 +128,7 @@ CLAUDE.md still asserts "All source lives in `~/palm-command/` and is synced to 
 ### ✅ Task #3 — Pixel 6 sshd belt-and-suspenders
 
 - **On-device** (Termux cron, every 1 min): `~/sshd-watchdog.sh` — `pgrep sshd || sshd`. Auto-respawns. Deployed from `phone-infra/sshd-watchdog.sh` in HARK-System-Map repo.
-- **Off-device** (Mac launchd, every 5 min): `~/bin/pixel6-sshd-watchdog.sh` + `com.max.pixel6-sshd-watchdog.plist` (PID 98780). Probes `100.72.211.71:8022`. 2-strike threshold → ntfy alert on `hark-phones-b6d6f70e9913` with literal recovery instruction.
+- **Off-device** (Mac launchd, every 5 min): `~/bin/pixel6-sshd-watchdog.sh` + `com.max.pixel6-sshd-watchdog.plist` (PID 98780). Probes `<pixel-tailnet-ip>:8022`. 2-strike threshold → ntfy alert on `hark-phones-b6d6f70e9913` with literal recovery instruction.
 - Suppresses alerts if Mac's Tailscale is down (avoids false alarms on coffee-shop wifi).
 - **Verification:** alert path tested with unreachable port (127.0.0.1:1) → fired ALERT FIRED after 2 strikes. Healthy state shows `{"strikes":0,"state":"OK"}`.
 - **Rollback:** unload Mac plist + remove watchdog script; `crontab -e` on Pixel 6 to drop `* * * * * ~/sshd-watchdog.sh` line.
